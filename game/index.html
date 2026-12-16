@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot the Difference — Twin Worlds</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><span class="eye"></span><span class="eye alt"></span></div>
+    <div>
+      <h1>Twin Worlds</h1>
+      <p class="tagline">Spot the Difference</p>
+    </div>
+  </div>
+  <div class="hud" role="status" aria-label="Game status">
+    <div class="hud-item"><span class="hud-label">Level</span><span class="hud-value" id="hud-level">1 / 6</span></div>
+    <div class="hud-item highlight"><span class="hud-label">Differences left</span><span class="hud-value" id="hud-left">5</span></div>
+    <div class="hud-item"><span class="hud-label">Found</span><span class="hud-value" id="hud-found">0</span></div>
+    <div class="hud-item"><span class="hud-label">Time</span><span class="hud-value" id="hud-time">0:00</span></div>
+    <div class="hud-item"><span class="hud-label">Score</span><span class="hud-value" id="hud-score">0</span></div>
+  </div>
+  <div class="controls">
+    <button id="btn-hint" type="button">💡 Hint <span id="hint-count">(3)</span></button>
+    <button id="btn-sound" type="button" aria-pressed="true">🔊 Sound</button>
+    <button id="btn-restart" type="button">↻ Restart</button>
+  </div>
+</header>
+
+<main>
+  <div class="level-banner">
+    <h2 id="level-title">Level 1 · Sunny Meadow</h2>
+    <p id="level-desc">Find <strong id="level-total">5</strong> differences between the two pictures. Click either picture!</p>
+    <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <section class="boards" aria-label="Spot the difference boards">
+    <figure class="board-wrap">
+      <figcaption>Original</figcaption>
+      <div class="board">
+        <canvas id="canvas-left" width="640" height="480"></canvas>
+        <div class="fx-layer" id="fx-left"></div>
+      </div>
+    </figure>
+    <div class="vs" aria-hidden="true">VS</div>
+    <figure class="board-wrap">
+      <figcaption>Spot the changes →</figcaption>
+      <div class="board">
+        <canvas id="canvas-right" width="640" height="480"></canvas>
+        <div class="fx-layer" id="fx-right"></div>
+      </div>
+    </figure>
+  </section>
+
+  <p class="message" id="message" role="status">Look carefully — colors, missing objects and sneaky extras all count.</p>
+
+  <nav class="level-picker" id="level-picker" aria-label="Choose level"></nav>
+</main>
+
+<div class="overlay hidden" id="overlay">
+  <div class="card">
+    <div class="card-emoji" id="card-emoji">🏆</div>
+    <h2 id="card-title">Level complete!</h2>
+    <p id="card-text"></p>
+    <div class="card-stats" id="card-stats"></div>
+    <button id="btn-next" type="button" class="primary">Next level →</button>
+  </div>
+</div>
+
+<footer>Wrong clicks cost 5 seconds and 25 points · Hints cost 50 points · Faster finds earn combo bonuses</footer>
+
+<script src="js/rng.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -239,567 +239,926 @@
   }
 
   /* =========================================================================
-     3. SIX DISTINCT HANDCRAFTED THEME BACKGROUNDS
+     3. SIX DISTINCT HANDCRAFTED PAINTERLY THEME BACKGROUNDS
      ========================================================================= */
 
-  function drawMeadowBackground(ctx, level, r) {
-    drawSkyGradient(ctx, level.sky);
-    // Warm golden horizon haze
-    var haze = ctx.createRadialGradient(320, 310, 20, 320, 310, 360);
-    haze.addColorStop(0, "rgba(255, 248, 204, 0.55)");
-    haze.addColorStop(1, "rgba(255, 248, 204, 0)");
-    ctx.fillStyle = haze;
-    ctx.fillRect(0, 120, W, 240);
+  function drawSkyWisps(ctx, yBase, color, alpha) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    [
+      [120, yBase, 110, 11],
+      [340, yBase - 22, 140, 13],
+      [530, yBase + 10, 95, 10],
+      [230, yBase + 28, 125, 9]
+    ].forEach(function (w) {
+      ctx.beginPath();
+      ctx.ellipse(w[0], w[1], w[2], w[3], -0.04, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
 
-    // Distant pastel-blue mountain ridge
-    ctx.fillStyle = "#8fc7e8";
+  function drawSunbeams(ctx, originX, originY, color, count) {
+    ctx.save();
+    for (var i = 0; i < count; i++) {
+      var angle = 0.25 + i * 0.28;
+      var grad = ctx.createLinearGradient(originX, originY, originX + Math.cos(angle) * 520, originY + Math.sin(angle) * 520);
+      grad.addColorStop(0, color);
+      grad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(originX, originY);
+      ctx.lineTo(originX + Math.cos(angle - 0.06) * 560, originY + Math.sin(angle - 0.06) * 560);
+      ctx.lineTo(originX + Math.cos(angle + 0.06) * 560, originY + Math.sin(angle + 0.06) * 560);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawMeadowBackground(ctx, level, r) {
+    drawSkyGradient(ctx, ["#3fa5f5", "#9ad9ff", "#fff5d6"]);
+    drawSkyWisps(ctx, 96, "#ffffff", 0.26);
+    drawSunbeams(ctx, 560, 40, "rgba(255, 250, 210, 0.16)", 4);
+
+    // Warm sunlit horizon atmosphere
+    var haze = ctx.createRadialGradient(340, 305, 15, 340, 305, 390);
+    haze.addColorStop(0, "rgba(255, 249, 206, 0.72)");
+    haze.addColorStop(0.6, "rgba(225, 248, 255, 0.30)");
+    haze.addColorStop(1, "rgba(255, 249, 206, 0)");
+    ctx.fillStyle = haze;
+    ctx.fillRect(0, 110, W, 250);
+
+    // Far misty pastel-lavender mountains
+    var farMt = ctx.createLinearGradient(0, 205, 0, 320);
+    farMt.addColorStop(0, "#9ab8e8");
+    farMt.addColorStop(1, "#c8e0f5");
+    ctx.fillStyle = farMt;
     ctx.beginPath();
-    ctx.moveTo(0, 315);
-    ctx.quadraticCurveTo(110, 232, 230, 290);
-    ctx.quadraticCurveTo(355, 215, 480, 282);
-    ctx.quadraticCurveTo(570, 238, W, 295);
+    ctx.moveTo(0, 305);
+    ctx.bezierCurveTo(90, 224, 175, 232, 265, 282);
+    ctx.bezierCurveTo(355, 204, 445, 216, 535, 276);
+    ctx.quadraticCurveTo(595, 238, W, 274);
     ctx.lineTo(W, 360); ctx.lineTo(0, 360); ctx.closePath();
     ctx.fill();
 
-    // Mid-distance lush sunlit hills
-    var hill1 = ctx.createLinearGradient(0, 260, 0, 380);
-    hill1.addColorStop(0, "#68c750"); hill1.addColorStop(1, "#3f9438");
+    // Closer sunlit sage-blue foothills
+    var midMt = ctx.createLinearGradient(0, 242, 0, 345);
+    midMt.addColorStop(0, "#74ba9d");
+    midMt.addColorStop(1, "#9bd4a8");
+    ctx.fillStyle = midMt;
+    ctx.beginPath();
+    ctx.moveTo(0, 320);
+    ctx.bezierCurveTo(125, 254, 240, 282, 355, 266);
+    ctx.bezierCurveTo(465, 250, 560, 270, W, 312);
+    ctx.lineTo(W, 380); ctx.lineTo(0, 380); ctx.closePath();
+    ctx.fill();
+
+    // Distant tiny red barn & silo on far-left hill crest
+    ctx.save();
+    ctx.translate(148, 286);
+    ctx.fillStyle = "#c95b53";
+    ctx.fillRect(-13, -6, 20, 14);
+    ctx.beginPath(); ctx.moveTo(-15, -6); ctx.lineTo(-3, -15); ctx.lineTo(9, -6); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#e8dcd0";
+    ctx.fillRect(8, -14, 7, 22);
+    ctx.fillStyle = "#8a4842";
+    ctx.beginPath(); ctx.arc(11.5, -14, 3.8, Math.PI, 0); ctx.fill();
+    ctx.restore();
+
+    // Rolling sunlit spring hills with sunlit rim crest
+    var hill1 = ctx.createLinearGradient(0, 262, 0, 378);
+    hill1.addColorStop(0, "#8ae05a");
+    hill1.addColorStop(0.35, "#5cc248");
+    hill1.addColorStop(1, "#3b9138");
     ctx.fillStyle = hill1;
     ctx.beginPath();
     ctx.moveTo(0, 330);
-    ctx.bezierCurveTo(140, 265, 280, 285, 410, 332);
-    ctx.bezierCurveTo(510, 272, 590, 282, W, 325);
+    ctx.bezierCurveTo(135, 264, 265, 274, 388, 318);
+    ctx.bezierCurveTo(492, 268, 575, 274, W, 316);
     ctx.lineTo(W, 420); ctx.lineTo(0, 420); ctx.closePath();
     ctx.fill();
+    // Sunlit golden rim highlight along the hills
+    ctx.strokeStyle = "rgba(235, 255, 165, 0.55)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, 330);
+    ctx.bezierCurveTo(135, 264, 265, 274, 388, 318);
+    ctx.bezierCurveTo(492, 268, 575, 274, W, 316);
+    ctx.stroke();
 
-    // Charming distant red windmill on open sunlit center-left ridge
+    // Detailed storybook Dutch windmill on center ridge
     ctx.save();
     ctx.translate(318, 258);
-    ctx.fillStyle = "#d14b4b";
-    ctx.strokeStyle = "rgba(42, 30, 36, 0.55)";
+    // Soft ground shadow
+    ctx.fillStyle = "rgba(28, 72, 30, 0.25)";
+    ctx.beginPath(); ctx.ellipse(0, 24, 20, 5, 0, 0, Math.PI * 2); ctx.fill();
+    // Brick base & tapered body
+    var wmGrad = ctx.createLinearGradient(-14, 0, 14, 0);
+    wmGrad.addColorStop(0, "#e25d55"); wmGrad.addColorStop(1, "#b43939");
+    ctx.fillStyle = wmGrad;
+    ctx.strokeStyle = "rgba(42, 30, 36, 0.62)";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(-13, 22); ctx.lineTo(-8, -16); ctx.lineTo(8, -16); ctx.lineTo(13, 22); ctx.closePath();
+    ctx.moveTo(-14, 23); ctx.lineTo(-9, -16); ctx.lineTo(9, -16); ctx.lineTo(14, 23); ctx.closePath();
     ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#8a2c2c";
-    ctx.beginPath(); ctx.arc(0, -16, 9, Math.PI, 0); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#fff4cf"; ctx.fillRect(-3.5, 4, 7, 10);
-    ctx.strokeStyle = "#fff9ef"; ctx.lineWidth = 2.6;
+    // Timber deck ring
+    ctx.fillStyle = "#7a4e2d"; ctx.fillRect(-13, 3, 26, 3.5);
+    // Dome cap
+    ctx.fillStyle = "#7f292b";
+    ctx.beginPath(); ctx.arc(0, -16, 9.5, Math.PI, 0); ctx.fill(); ctx.stroke();
+    // Arched door & window
+    ctx.fillStyle = "#fff4cf";
+    roundRect(ctx, -3.5, 11, 7, 11, 2); ctx.fill();
+    circle(ctx, 0, -4, 3, "#fff4cf");
+    // Lattice wooden windmill sails
     for (var b = 0; b < 4; b++) {
       var a = b * Math.PI / 2 + 0.42;
-      ctx.beginPath(); ctx.moveTo(0, -13); ctx.lineTo(Math.cos(a) * 26, -13 + Math.sin(a) * 26); ctx.stroke();
+      ctx.save();
+      ctx.translate(0, -13);
+      ctx.rotate(a);
+      ctx.fillStyle = "rgba(255, 248, 224, 0.72)";
+      ctx.fillRect(4, -2.2, 23, 5.5);
+      ctx.strokeStyle = "#fff9ef"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(28, 0); ctx.stroke();
+      ctx.strokeStyle = "rgba(130, 86, 48, 0.55)"; ctx.lineWidth = 1;
+      ctx.strokeRect(5, -2, 21, 5);
+      ctx.restore();
     }
-    circle(ctx, 0, -13, 3.2, "#ffd93d");
+    circle(ctx, 0, -13, 3.4, "#ffd93d");
     ctx.restore();
 
-    // Foreground meadow slope
-    var meadow = ctx.createLinearGradient(0, 345, 0, H);
-    meadow.addColorStop(0, "#8ae05e");
-    meadow.addColorStop(0.55, "#69c447");
-    meadow.addColorStop(1, "#4aa336");
+    // Foreground lush meadow with layered light contours
+    var meadow = ctx.createLinearGradient(0, 338, 0, H);
+    meadow.addColorStop(0, "#97e864");
+    meadow.addColorStop(0.45, "#6ec94b");
+    meadow.addColorStop(1, "#459e35");
     ctx.fillStyle = meadow;
     ctx.beginPath();
-    ctx.moveTo(0, 360);
-    ctx.quadraticCurveTo(320, 326, W, 362);
+    ctx.moveTo(0, 358);
+    ctx.quadraticCurveTo(320, 322, W, 360);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
     ctx.fill();
 
-    // Winding dirt country footpath
+    // Soft sculpted sunlit & shaded meadow bands
+    ctx.fillStyle = "rgba(220, 255, 145, 0.16)";
+    ctx.beginPath(); ctx.ellipse(140, 405, 170, 26, -0.06, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(510, 420, 165, 24, 0.08, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(32, 96, 36, 0.14)";
+    ctx.beginPath(); ctx.ellipse(315, 466, 280, 34, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Winding warm sandy country footpath with pebble edging
     ctx.save();
-    var pathGrad = ctx.createLinearGradient(220, 345, 360, H);
-    pathGrad.addColorStop(0, "#f5dfa6");
-    pathGrad.addColorStop(1, "#dfba72");
+    var pathGrad = ctx.createLinearGradient(230, 340, 360, H);
+    pathGrad.addColorStop(0, "#f9e7b8");
+    pathGrad.addColorStop(0.55, "#ebd08e");
+    pathGrad.addColorStop(1, "#d8b166");
     ctx.fillStyle = pathGrad;
     ctx.beginPath();
-    ctx.moveTo(272, 344);
-    ctx.bezierCurveTo(255, 385, 360, 415, 325, H);
-    ctx.lineTo(405, H);
-    ctx.bezierCurveTo(418, 415, 305, 382, 294, 344);
+    ctx.moveTo(276, 340);
+    ctx.bezierCurveTo(252, 384, 366, 412, 318, H);
+    ctx.lineTo(410, H);
+    ctx.bezierCurveTo(426, 412, 304, 380, 296, 340);
     ctx.closePath();
     ctx.fill();
+    // Subtle center sunlit highlight on dirt path
+    ctx.strokeStyle = "rgba(255, 250, 224, 0.45)";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(286, 344);
+    ctx.bezierCurveTo(272, 384, 386, 412, 364, H);
+    ctx.stroke();
     ctx.restore();
 
-    // Wooden pasture fence along far hillside
-    ctx.strokeStyle = "rgba(138, 90, 51, 0.72)";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(395, 336); ctx.quadraticCurveTo(500, 325, 610, 342); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(395, 343); ctx.quadraticCurveTo(500, 332, 610, 349); ctx.stroke();
-    for (var fx = 405; fx <= 605; fx += 24) {
-      var fy = 332 + Math.sin((fx - 405) * 0.014) * 5;
-      ctx.beginPath(); ctx.moveTo(fx, fy - 4); ctx.lineTo(fx, fy + 12); ctx.stroke();
+    // Split-rail wooden pasture fence along right hillside
+    ctx.strokeStyle = "#8a5a33";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(395, 336); ctx.quadraticCurveTo(500, 323, 615, 340); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(395, 344); ctx.quadraticCurveTo(500, 331, 615, 348); ctx.stroke();
+    for (var fx = 404; fx <= 608; fx += 24) {
+      var fy = 330 + Math.sin((fx - 404) * 0.015) * 5;
+      ctx.beginPath(); ctx.moveTo(fx, fy - 4); ctx.lineTo(fx, fy + 14); ctx.stroke();
     }
 
-    // Soft dappled meadow patches & floating dandelion puffs
-    for (var i = 0; i < 14; i++) {
-      ctx.fillStyle = i % 2 ? "rgba(255,255,255,0.12)" : "rgba(42,115,38,0.12)";
-      ctx.beginPath();
-      ctx.ellipse(r.range(30, W - 30), r.range(375, H - 18), r.range(24, 60), r.range(6, 13), 0, 0, Math.PI * 2);
-      ctx.fill();
+    // Soft floating dandelion seeds & meadow pollen bokeh
+    for (var i = 0; i < 16; i++) {
+      var px = r.range(24, W - 24), py = r.range(160, 440);
+      circle(ctx, px, py, r.range(1.4, 2.8), "rgba(255, 253, 232, 0.55)");
     }
   }
 
   function drawBeachBackground(ctx, level, r) {
-    drawSkyGradient(ctx, level.sky);
-    // Warm tropical horizon glow
-    var glow = ctx.createLinearGradient(0, 170, 0, 235);
-    glow.addColorStop(0, "rgba(255,255,255,0)");
-    glow.addColorStop(1, "rgba(255,250,224,0.65)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 170, W, 65);
+    drawSkyGradient(ctx, ["#2b98ec", "#86dcff", "#fff3d1"]);
+    drawSkyWisps(ctx, 82, "#ffffff", 0.30);
+    drawSunbeams(ctx, 100, 45, "rgba(255, 248, 206, 0.16)", 4);
 
-    // Distant rocky island + red-and-white striped lighthouse
-    ctx.fillStyle = "#5aa7b8";
+    // Warm tropical golden horizon glow
+    var glow = ctx.createLinearGradient(0, 155, 0, 222);
+    glow.addColorStop(0, "rgba(255, 255, 255, 0)");
+    glow.addColorStop(1, "rgba(255, 246, 204, 0.72)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 155, W, 68);
+
+    // Distant hazy blue headland on the left horizon
+    ctx.fillStyle = "rgba(96, 168, 204, 0.55)";
     ctx.beginPath();
-    ctx.moveTo(470, 222);
-    ctx.quadraticCurveTo(535, 184, 608, 222);
+    ctx.moveTo(0, 218);
+    ctx.quadraticCurveTo(68, 186, 155, 218);
     ctx.closePath();
     ctx.fill();
+
+    // Sculpted rocky cove island + architectural lighthouse on the right
+    var islGrad = ctx.createLinearGradient(460, 180, 615, 224);
+    islGrad.addColorStop(0, "#4ea382");
+    islGrad.addColorStop(0.55, "#3d8779");
+    islGrad.addColorStop(1, "#7d7766");
+    ctx.fillStyle = islGrad;
+    ctx.beginPath();
+    ctx.moveTo(462, 222);
+    ctx.bezierCurveTo(498, 188, 566, 184, 616, 222);
+    ctx.closePath();
+    ctx.fill();
+    // Warm sunlit cliff rocks at island base
+    ctx.fillStyle = "#b59672";
+    ctx.beginPath();
+    ctx.ellipse(508, 219, 24, 6, 0, Math.PI, Math.PI * 2);
+    ctx.ellipse(574, 219, 28, 7, 0, Math.PI, Math.PI * 2);
+    ctx.fill();
+
     ctx.save();
-    ctx.translate(544, 198);
+    ctx.translate(546, 198);
+    // Soft lighthouse lantern gleam
+    var beam = ctx.createRadialGradient(0, -32, 2, 0, -32, 34);
+    beam.addColorStop(0, "rgba(255, 240, 150, 0.65)");
+    beam.addColorStop(1, "rgba(255, 240, 150, 0)");
+    ctx.fillStyle = beam;
+    ctx.beginPath(); ctx.arc(0, -32, 34, 0, Math.PI * 2); ctx.fill();
+    // Tower body
     ctx.fillStyle = "#ffffff";
-    ctx.beginPath(); ctx.moveTo(-6, 4); ctx.lineTo(-4, -26); ctx.lineTo(4, -26); ctx.lineTo(6, 4); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(29, 36, 64, 0.5)"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(-7, 5); ctx.lineTo(-4.5, -28); ctx.lineTo(4.5, -28); ctx.lineTo(7, 5); ctx.closePath();
+    ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#e84855";
-    ctx.fillRect(-5, -18, 10, 6);
-    ctx.fillRect(-5.5, -6, 11, 6);
-    ctx.fillStyle = "#ffd93d"; ctx.fillRect(-3.5, -31, 7, 5);
+    ctx.fillRect(-5.4, -20, 10.8, 6.5);
+    ctx.fillRect(-6.2, -7, 12.4, 6.5);
+    // Gallery deck + lantern room + red cupola
+    ctx.fillStyle = "#2b3654"; ctx.fillRect(-7, -29.5, 14, 2.5);
+    ctx.fillStyle = "#ffe066"; ctx.fillRect(-4, -35.5, 8, 6);
     ctx.fillStyle = "#d62839";
-    ctx.beginPath(); ctx.moveTo(-6, -31); ctx.lineTo(0, -39); ctx.lineTo(6, -31); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-6.5, -35.5); ctx.lineTo(0, -44); ctx.lineTo(6.5, -35.5); ctx.closePath(); ctx.fill();
     ctx.restore();
 
-    // Layered deep-to-turquoise ocean
-    var sea = ctx.createLinearGradient(0, 215, 0, 336);
-    sea.addColorStop(0, "#1081b8");
-    sea.addColorStop(0.45, "#23b0df");
-    sea.addColorStop(0.85, "#5ce0e6");
-    sea.addColorStop(1, "#a8f3ef");
+    // Rich multi-stop tropical Mediterranean ocean
+    var sea = ctx.createLinearGradient(0, 215, 0, 340);
+    sea.addColorStop(0, "#0b6ea8");
+    sea.addColorStop(0.28, "#1695cc");
+    sea.addColorStop(0.68, "#33c7dc");
+    sea.addColorStop(0.92, "#7cebe8");
+    sea.addColorStop(1, "#c7fbf6");
     ctx.fillStyle = sea;
-    ctx.fillRect(0, 215, W, 125);
+    ctx.fillRect(0, 215, W, 130);
 
-    // Sun shimmer track on water
-    ctx.fillStyle = "rgba(255, 250, 200, 0.32)";
-    for (var s = 0; s < 9; s++) {
-      var sy = 224 + s * 11;
-      var sw = 28 + s * 9;
-      roundRect(ctx, 118 - sw / 2 + Math.sin(s) * 8, sy, sw, 4, 2);
+    // Crisp horizon highlight line
+    ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+    ctx.fillRect(0, 215, W, 2);
+
+    // Sparkling golden sunlight reflection track on ocean
+    for (var s = 0; s < 11; s++) {
+      var sy = 221 + s * 9.5;
+      var sw = 22 + s * 8.5;
+      ctx.fillStyle = s % 2 === 0 ? "rgba(255, 252, 210, 0.42)" : "rgba(255, 255, 255, 0.30)";
+      roundRect(ctx, 114 - sw / 2 + Math.sin(s * 1.3) * 10, sy, sw, 3.2, 2);
       ctx.fill();
     }
 
-    // Gentle ocean wave crests
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
-    ctx.lineWidth = 2.5;
+    // Layered sea wave crests with perspective scaling
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.62)";
     ctx.lineCap = "round";
-    for (var w = 0; w < 9; w++) {
-      var wx = 34 + w * 74 + (w % 2) * 14;
-      var wy = 244 + (w % 3) * 26;
+    for (var w = 0; w < 11; w++) {
+      var wx = 28 + w * 60 + (w % 2) * 12;
+      var wy = 236 + (w % 3) * 28;
+      var len = 14 + (wy - 230) * 0.14;
+      ctx.lineWidth = 1.6 + (wy - 230) * 0.012;
       ctx.beginPath();
-      ctx.moveTo(wx - 18, wy);
-      ctx.quadraticCurveTo(wx, wy - 7, wx + 18, wy);
+      ctx.moveTo(wx - len, wy);
+      ctx.quadraticCurveTo(wx, wy - 5.5, wx + len, wy);
       ctx.stroke();
     }
 
-    // Foaming curved shoreline
-    ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+    // Double foaming surf shoreline
+    ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+    ctx.beginPath();
+    ctx.moveTo(0, 326);
+    ctx.bezierCurveTo(160, 304, 330, 338, 490, 318);
+    ctx.bezierCurveTo(560, 310, 610, 318, W, 324);
+    ctx.lineTo(W, 344); ctx.lineTo(0, 344); ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
     ctx.beginPath();
     ctx.moveTo(0, 334);
     ctx.bezierCurveTo(160, 312, 330, 346, 490, 326);
     ctx.bezierCurveTo(560, 318, 610, 326, W, 332);
-    ctx.lineTo(W, 355); ctx.lineTo(0, 355); ctx.closePath();
+    ctx.lineTo(W, 354); ctx.lineTo(0, 354); ctx.closePath();
     ctx.fill();
 
-    // Wet sand strip
-    ctx.fillStyle = "#e8be74";
+    // Glossy wet reflective sand band
+    var wet = ctx.createLinearGradient(0, 328, 0, 366);
+    wet.addColorStop(0, "#d9ae68");
+    wet.addColorStop(1, "#ecc47c");
+    ctx.fillStyle = wet;
     ctx.beginPath();
-    ctx.moveTo(0, 342);
-    ctx.bezierCurveTo(160, 320, 330, 354, 490, 334);
-    ctx.bezierCurveTo(560, 326, 610, 334, W, 340);
+    ctx.moveTo(0, 341);
+    ctx.bezierCurveTo(160, 319, 330, 353, 490, 333);
+    ctx.bezierCurveTo(560, 325, 610, 333, W, 339);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
     ctx.fill();
 
-    // Golden warm dry sand
-    var sand = ctx.createLinearGradient(0, 345, 0, H);
-    sand.addColorStop(0, "#ffe4a8");
-    sand.addColorStop(0.55, "#f7cf80");
-    sand.addColorStop(1, "#e7b663");
+    // Sculpted sunlit golden beach dunes
+    var sand = ctx.createLinearGradient(0, 346, 0, H);
+    sand.addColorStop(0, "#ffebb8");
+    sand.addColorStop(0.5, "#f7d082");
+    sand.addColorStop(1, "#e5b25b");
     ctx.fillStyle = sand;
     ctx.beginPath();
-    ctx.moveTo(0, 358);
+    ctx.moveTo(0, 356);
     ctx.bezierCurveTo(170, 338, 340, 368, 505, 348);
     ctx.quadraticCurveTo(585, 340, W, 354);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
     ctx.fill();
 
-    // Subtle sand ripples & pebbles
-    for (var i = 0; i < 28; i++) {
-      ctx.fillStyle = i % 2 ? "rgba(181,126,52,0.16)" : "rgba(255,255,255,0.28)";
-      circle(ctx, r.range(18, W - 18), r.range(368, H - 14), r.range(1.5, 3.2), null);
+    // Soft wind-carved sand dune ripples
+    ctx.fillStyle = "rgba(204, 144, 62, 0.14)";
+    ctx.beginPath(); ctx.ellipse(160, 412, 145, 18, -0.05, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(495, 434, 160, 20, 0.06, 0, Math.PI * 2); ctx.fill();
+
+    // Subtle weathered nautical rope posts framing the far left beach edge
+    ctx.save();
+    ctx.strokeStyle = "#8a623c"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(14, 376); ctx.quadraticCurveTo(36, 390, 56, 374); ctx.stroke();
+    [[14, 372], [56, 370]].forEach(function (pt) {
+      ctx.fillStyle = "#9c7047";
+      roundRect(ctx, pt[0] - 3.5, pt[1], 7, 26, 2); ctx.fill();
+      ctx.fillStyle = "#c99b6d";
+      ctx.fillRect(pt[0] - 3.5, pt[1], 7, 4);
+    });
+    ctx.restore();
+
+    // Sparkly sand grains & pebbles
+    for (var i = 0; i < 34; i++) {
+      ctx.fillStyle = i % 2 ? "rgba(176, 118, 46, 0.18)" : "rgba(255, 255, 255, 0.36)";
+      circle(ctx, r.range(16, W - 16), r.range(366, H - 12), r.range(1.3, 2.8), null);
       ctx.fill();
     }
   }
 
   function drawVillageBackground(ctx, level, r) {
-    drawSkyGradient(ctx, level.sky);
-    // Warm amber sunset bloom
-    var sunGlow = ctx.createRadialGradient(320, 290, 20, 320, 290, 340);
-    sunGlow.addColorStop(0, "rgba(255, 226, 158, 0.65)");
-    sunGlow.addColorStop(1, "rgba(255, 180, 110, 0)");
-    ctx.fillStyle = sunGlow;
-    ctx.fillRect(0, 80, W, 280);
+    drawSkyGradient(ctx, ["#c94b4b", "#f08a4b", "#ffe3b0"]);
+    drawSkyWisps(ctx, 112, "#ffe6b8", 0.32);
 
-    // Distant hazy mauve-amber ridges
-    ctx.fillStyle = "#c97a6b";
+    // Warm glowing golden-hour sunset bloom
+    var sunGlow = ctx.createRadialGradient(480, 240, 20, 480, 240, 360);
+    sunGlow.addColorStop(0, "rgba(255, 236, 168, 0.72)");
+    sunGlow.addColorStop(0.5, "rgba(255, 178, 112, 0.25)");
+    sunGlow.addColorStop(1, "rgba(255, 160, 96, 0)");
+    ctx.fillStyle = sunGlow;
+    ctx.fillRect(0, 40, W, 310);
+
+    // Distant hazy plum-rose mountains
+    var farRidge = ctx.createLinearGradient(0, 210, 0, 320);
+    farRidge.addColorStop(0, "#a85c6b");
+    farRidge.addColorStop(1, "#d98c74");
+    ctx.fillStyle = farRidge;
     ctx.beginPath();
-    ctx.moveTo(0, 305);
-    ctx.quadraticCurveTo(150, 232, 310, 284);
-    ctx.quadraticCurveTo(475, 224, W, 288);
+    ctx.moveTo(0, 298);
+    ctx.bezierCurveTo(115, 224, 235, 244, 330, 278);
+    ctx.bezierCurveTo(435, 216, 535, 230, W, 282);
     ctx.lineTo(W, 360); ctx.lineTo(0, 360); ctx.closePath();
     ctx.fill();
 
-    // Mid autumn rolling hills with burnt-orange & rust tones
-    var hill = ctx.createLinearGradient(0, 275, 0, 375);
-    hill.addColorStop(0, "#d4793b"); hill.addColorStop(1, "#a65224");
-    ctx.fillStyle = hill;
-    ctx.beginPath();
-    ctx.moveTo(0, 336);
-    ctx.bezierCurveTo(140, 272, 295, 295, 430, 332);
-    ctx.bezierCurveTo(525, 280, 595, 290, W, 328);
-    ctx.lineTo(W, 410); ctx.lineTo(0, 410); ctx.closePath();
-    ctx.fill();
-
-    // Distant village belltower silhouette on the hill
+    // Distant storybook stone viaduct bridge tucked in the valley dip
     ctx.save();
-    ctx.fillStyle = "rgba(128, 56, 36, 0.55)";
-    ctx.fillRect(306, 260, 14, 38);
-    ctx.beginPath(); ctx.moveTo(303, 260); ctx.lineTo(313, 240); ctx.lineTo(323, 260); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(138, 68, 58, 0.52)";
+    ctx.fillRect(156, 270, 92, 26);
+    ctx.fillStyle = "#d98c74";
+    for (var va = 0; va < 4; va++) {
+      ctx.beginPath();
+      ctx.arc(168 + va * 22, 294, 7.5, Math.PI, 0);
+      ctx.fill();
+    }
     ctx.restore();
 
-    // Golden autumn foreground meadow
-    var gnd = ctx.createLinearGradient(0, 345, 0, H);
-    gnd.addColorStop(0, "#e5a352");
-    gnd.addColorStop(0.55, "#cf853a");
-    gnd.addColorStop(1, "#ad6527");
+    // Mid autumn rolling hills with sunlit golden rim
+    var hill = ctx.createLinearGradient(0, 268, 0, 372);
+    hill.addColorStop(0, "#e3883b");
+    hill.addColorStop(0.45, "#c4682b");
+    hill.addColorStop(1, "#944720");
+    ctx.fillStyle = hill;
+    ctx.beginPath();
+    ctx.moveTo(0, 334);
+    ctx.bezierCurveTo(135, 268, 285, 288, 425, 324);
+    ctx.bezierCurveTo(518, 274, 590, 284, W, 322);
+    ctx.lineTo(W, 410); ctx.lineTo(0, 410); ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 220, 140, 0.55)";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(0, 334);
+    ctx.bezierCurveTo(135, 268, 285, 288, 425, 324);
+    ctx.bezierCurveTo(518, 274, 590, 284, W, 322);
+    ctx.stroke();
+
+    // Distant hilltop village church spire + miniature cypress silhouettes
+    ctx.save();
+    ctx.fillStyle = "rgba(115, 48, 34, 0.68)";
+    ctx.fillRect(306, 252, 16, 42);
+    ctx.beginPath(); ctx.moveTo(302, 252); ctx.lineTo(314, 228); ctx.lineTo(326, 252); ctx.closePath(); ctx.fill();
+    circle(ctx, 314, 264, 3.2, "#ffe28a");
+    // Tiny cypress trees flanking the chapel
+    [292, 299, 331, 338].forEach(function (cx, idx) {
+      ctx.beginPath();
+      ctx.ellipse(cx, 284 + (idx % 2) * 3, 4.5, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+
+    // Warm autumn terraced village turf
+    var gnd = ctx.createLinearGradient(0, 342, 0, H);
+    gnd.addColorStop(0, "#ebad59");
+    gnd.addColorStop(0.55, "#d1873c");
+    gnd.addColorStop(1, "#a86125");
     ctx.fillStyle = gnd;
     ctx.beginPath();
     ctx.moveTo(0, 355);
-    ctx.quadraticCurveTo(320, 330, W, 356);
+    ctx.quadraticCurveTo(320, 328, W, 356);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
     ctx.fill();
 
-    // Cobblestone village road across the lower foreground
-    var road = ctx.createLinearGradient(0, 412, 0, H);
-    road.addColorStop(0, "#c7b198"); road.addColorStop(1, "#9d8871");
+    // Low stacked-stone village garden wall behind the cobblestone street
+    ctx.fillStyle = "#b59d84";
+    ctx.fillRect(0, 412, W, 9);
+    ctx.fillStyle = "rgba(84, 62, 46, 0.32)";
+    ctx.fillRect(0, 420, W, 2.5);
+
+    // Perspective European cobblestone plaza lane
+    var road = ctx.createLinearGradient(0, 418, 0, H);
+    road.addColorStop(0, "#d4c0a8");
+    road.addColorStop(0.5, "#b9a38c");
+    road.addColorStop(1, "#96806b");
     ctx.fillStyle = road;
     ctx.beginPath();
     ctx.moveTo(0, 422);
-    ctx.quadraticCurveTo(320, 404, W, 426);
+    ctx.quadraticCurveTo(320, 405, W, 426);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
     ctx.fill();
-    // Subtle cobblestone seams
-    ctx.strokeStyle = "rgba(92, 72, 54, 0.28)";
-    ctx.lineWidth = 1.5;
-    for (var c = 0; c < 18; c++) {
-      var cx = r.range(18, W - 18), cy = r.range(426, H - 8);
-      ctx.beginPath(); ctx.ellipse(cx, cy, r.range(9, 16), r.range(3.5, 5.5), 0, 0, Math.PI * 2); ctx.stroke();
+
+    // Individual shaded cobblestones
+    for (var c = 0; c < 26; c++) {
+      var cx = r.range(16, W - 16), cy = r.range(426, H - 7);
+      ctx.fillStyle = c % 2 ? "rgba(255, 240, 215, 0.22)" : "rgba(82, 62, 46, 0.16)";
+      ctx.beginPath(); ctx.ellipse(cx, cy, r.range(9, 17), r.range(3.5, 5.5), 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(82, 62, 46, 0.24)"; ctx.lineWidth = 1.2; ctx.stroke();
     }
 
-    // Drifting golden/crimson autumn leaves in the air
-    var leafCols = ["#f4a261", "#e76f51", "#e9c46a", "#d64550"];
-    for (var lf = 0; lf < 14; lf++) {
+    // Drifting sunlit golden & crimson autumn leaves
+    var leafCols = ["#ffb703", "#f48c06", "#e85d04", "#d64550"];
+    for (var lf = 0; lf < 18; lf++) {
       ctx.save();
-      ctx.translate(r.range(24, W - 24), r.range(130, 395));
+      ctx.translate(r.range(20, W - 20), r.range(115, 445));
       ctx.rotate(r.range(0, Math.PI * 2));
       ctx.fillStyle = leafCols[lf % leafCols.length];
-      ctx.globalAlpha = 0.65;
-      ctx.beginPath(); ctx.ellipse(0, 0, 5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.72;
+      ctx.beginPath(); ctx.ellipse(0, 0, 5.2, 2.5, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
   }
 
   function drawForestBackground(ctx, level, r) {
-    drawSkyGradient(ctx, level.sky);
+    drawSkyGradient(ctx, ["#54b7ab", "#a8e6d4", "#f0fcf6"]);
+    drawSkyWisps(ctx, 88, "#ffffff", 0.34);
 
-    // Jagged snow-capped alpine mountain range
+    // Majestic snow-capped Alpine peaks (4 faceted peaks with cool shadow & warm snow light)
     var peaks = [
-      { x: 95, y: 162, w: 190 },
-      { x: 265, y: 128, w: 230 },
-      { x: 455, y: 148, w: 220 },
-      { x: 590, y: 178, w: 160 }
+      { x: 92,  y: 158, w: 205 },
+      { x: 262, y: 120, w: 245 },
+      { x: 452, y: 142, w: 230 },
+      { x: 595, y: 172, w: 170 }
     ];
     peaks.forEach(function (p) {
-      // Shaded right facet
-      ctx.fillStyle = "#5c8ba0";
+      // Shaded right rock face
+      var shFace = ctx.createLinearGradient(p.x, p.y, p.x + p.w * 0.45, 315);
+      shFace.addColorStop(0, "#4e7c94"); shFace.addColorStop(1, "#7ca8b8");
+      ctx.fillStyle = shFace;
       ctx.beginPath();
-      ctx.moveTo(p.x - p.w * 0.55, 315);
+      ctx.moveTo(p.x - p.w * 0.56, 316);
       ctx.lineTo(p.x, p.y);
-      ctx.lineTo(p.x + p.w * 0.55, 315);
+      ctx.lineTo(p.x + p.w * 0.56, 316);
       ctx.closePath();
       ctx.fill();
-      // Sunlit left facet
-      ctx.fillStyle = "#7fb0c2";
+
+      // Sunlit left glacier face
+      var litFace = ctx.createLinearGradient(p.x - p.w * 0.4, p.y, p.x, 315);
+      litFace.addColorStop(0, "#8cc0d1"); litFace.addColorStop(1, "#a6d1da");
+      ctx.fillStyle = litFace;
       ctx.beginPath();
-      ctx.moveTo(p.x - p.w * 0.55, 315);
+      ctx.moveTo(p.x - p.w * 0.56, 316);
       ctx.lineTo(p.x, p.y);
-      ctx.lineTo(p.x + p.w * 0.06, 315);
+      ctx.lineTo(p.x + p.w * 0.05, 316);
       ctx.closePath();
       ctx.fill();
-      // Crisp snow cap
-      ctx.fillStyle = "#f4fbff";
+
+      // Sculpted sunlit & shaded snow cap
+      ctx.fillStyle = "#f7fdff";
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
-      ctx.lineTo(p.x - p.w * 0.16, p.y + 44);
-      ctx.lineTo(p.x - p.w * 0.04, p.y + 34);
-      ctx.lineTo(p.x + p.w * 0.05, p.y + 46);
-      ctx.lineTo(p.x + p.w * 0.16, p.y + 42);
+      ctx.lineTo(p.x - p.w * 0.17, p.y + 46);
+      ctx.lineTo(p.x - p.w * 0.05, p.y + 34);
+      ctx.lineTo(p.x + p.w * 0.04, p.y + 48);
+      ctx.lineTo(p.x + p.w * 0.17, p.y + 42);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "rgba(148, 198, 224, 0.48)";
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x + p.w * 0.04, p.y + 48);
+      ctx.lineTo(p.x + p.w * 0.17, p.y + 42);
       ctx.closePath();
       ctx.fill();
     });
 
-    // Soft alpine valley mist
-    var mist = ctx.createLinearGradient(0, 235, 0, 330);
-    mist.addColorStop(0, "rgba(235, 252, 245, 0)");
-    mist.addColorStop(1, "rgba(235, 252, 245, 0.72)");
+    // Atmospheric alpine valley mist ribbon
+    var mist = ctx.createLinearGradient(0, 225, 0, 326);
+    mist.addColorStop(0, "rgba(236, 253, 246, 0)");
+    mist.addColorStop(0.65, "rgba(236, 253, 246, 0.72)");
+    mist.addColorStop(1, "rgba(220, 246, 236, 0.90)");
     ctx.fillStyle = mist;
-    ctx.fillRect(0, 235, W, 95);
+    ctx.fillRect(0, 225, W, 102);
 
-    // Distant pine tree line silhouettes (atmospheric perspective)
-    ctx.fillStyle = "#3c8570";
-    ctx.beginPath();
-    ctx.moveTo(0, 340);
-    for (var tx = 0; tx <= W; tx += 22) {
-      var th = 22 + Math.sin(tx * 0.09) * 10 + (tx % 44 === 0 ? 8 : 0);
-      ctx.lineTo(tx + 11, 315 - th);
-      ctx.lineTo(tx + 22, 315);
-    }
-    ctx.lineTo(W, 370); ctx.lineTo(0, 370); ctx.closePath();
-    ctx.fill();
+    // THREE parallax layers of distant evergreen pine ridgelines
+    [
+      { base: 294, step: 20, col: "#6eb2a3", amp: 14 },
+      { base: 310, step: 22, col: "#45947e", amp: 18 },
+      { base: 326, step: 24, col: "#2c785c", amp: 20 }
+    ].forEach(function (layer, li) {
+      ctx.fillStyle = layer.col;
+      ctx.beginPath();
+      ctx.moveTo(0, 360);
+      for (var tx = 0; tx <= W; tx += layer.step) {
+        var th = layer.amp + Math.sin(tx * 0.08 + li * 2.1) * 9 + ((tx / layer.step) % 2 ? 7 : 0);
+        ctx.lineTo(tx + layer.step * 0.5, layer.base - th);
+        ctx.lineTo(tx + layer.step, layer.base);
+      }
+      ctx.lineTo(W, 380); ctx.lineTo(0, 380); ctx.closePath();
+      ctx.fill();
+    });
 
-    // Rich mossy emerald forest floor
-    var floor = ctx.createLinearGradient(0, 335, 0, H);
-    floor.addColorStop(0, "#4ea864");
-    floor.addColorStop(0.5, "#36854d");
-    floor.addColorStop(1, "#226138");
+    // Rich terraced mossy emerald clearing
+    var floor = ctx.createLinearGradient(0, 330, 0, H);
+    floor.addColorStop(0, "#56b56b");
+    floor.addColorStop(0.45, "#3a8f52");
+    floor.addColorStop(1, "#215c36");
     ctx.fillStyle = floor;
     ctx.beginPath();
     ctx.moveTo(0, 344);
-    ctx.quadraticCurveTo(320, 318, W, 346);
+    ctx.quadraticCurveTo(320, 316, W, 346);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
     ctx.fill();
 
-    // Shimmering winding alpine brook
-    var stream = ctx.createLinearGradient(180, 345, 420, H);
-    stream.addColorStop(0, "#8ae8f0");
-    stream.addColorStop(0.5, "#42b8d4");
-    stream.addColorStop(1, "#2686ad");
-    ctx.fillStyle = stream;
+    // Sunlit mossy glade patches
+    ctx.fillStyle = "rgba(170, 240, 145, 0.16)";
+    ctx.beginPath(); ctx.ellipse(145, 400, 130, 22, -0.08, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(520, 412, 135, 24, 0.08, 0, Math.PI * 2); ctx.fill();
+
+    // Crystal-clear winding alpine brook with riverbanks & pebbles
+    ctx.fillStyle = "#6c8c78"; // pebble shoreline border
     ctx.beginPath();
-    ctx.moveTo(356, 336);
-    ctx.bezierCurveTo(395, 376, 210, 412, 255, H);
-    ctx.lineTo(352, H);
-    ctx.bezierCurveTo(315, 418, 442, 378, 382, 336);
+    ctx.moveTo(352, 334);
+    ctx.bezierCurveTo(392, 376, 202, 412, 248, H);
+    ctx.lineTo(360, H);
+    ctx.bezierCurveTo(322, 418, 448, 378, 386, 334);
     ctx.closePath();
     ctx.fill();
-    // Water sparkles
-    ctx.strokeStyle = "rgba(255,255,255,0.65)";
-    ctx.lineWidth = 2;
-    ctx.lineCap = "round";
-    [[355, 362, 18], [322, 392, 22], [295, 425, 24], [308, 456, 20]].forEach(function (sp) {
+
+    var stream = ctx.createLinearGradient(200, 340, 410, H);
+    stream.addColorStop(0, "#a8f2f5");
+    stream.addColorStop(0.45, "#42bdd6");
+    stream.addColorStop(1, "#1e7ca6");
+    ctx.fillStyle = stream;
+    ctx.beginPath();
+    ctx.moveTo(357, 335);
+    ctx.bezierCurveTo(395, 376, 210, 412, 256, H);
+    ctx.lineTo(351, H);
+    ctx.bezierCurveTo(315, 418, 441, 378, 381, 335);
+    ctx.closePath();
+    ctx.fill();
+
+    // Smooth brookside boulders & water shimmer
+    [[346, 368, 9, 5], [272, 424, 11, 6], [358, 448, 10, 5.5], [394, 388, 8, 4.5]].forEach(function (st) {
+      ctx.fillStyle = "#7a8d96";
+      ctx.beginPath(); ctx.ellipse(st[0], st[1], st[2], st[3], 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.28)";
+      ctx.beginPath(); ctx.ellipse(st[0] - 2, st[1] - 1.5, st[2] * 0.55, st[3] * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+    ctx.lineWidth = 2; ctx.lineCap = "round";
+    [[356, 358, 18], [326, 390, 24], [296, 426, 26], [308, 458, 22]].forEach(function (sp) {
       ctx.beginPath(); ctx.moveTo(sp[0] - sp[2] / 2, sp[1]); ctx.lineTo(sp[0] + sp[2] / 2, sp[1]); ctx.stroke();
     });
 
-    // Subtle diagonal forest sunbeams
+    // Cathedral diagonal alpine sunbeams
+    drawSunbeams(ctx, 110, -20, "rgba(255, 254, 218, 0.14)", 4);
+  }
+
+  function drawBalloonsBackground(ctx, level, r) {
+    // Rich dreamy sunrise sky
+    var sky = ctx.createLinearGradient(0, 0, 0, 350);
+    sky.addColorStop(0, "#5c7cf2");
+    sky.addColorStop(0.38, "#ad94f2");
+    sky.addColorStop(0.72, "#ffc6dd");
+    sky.addColorStop(1, "#fff1c9");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Radiant sunrise fan rays rising behind the canyon valley
+    var burst = ctx.createRadialGradient(320, 312, 10, 320, 312, 370);
+    burst.addColorStop(0, "rgba(255, 248, 200, 0.92)");
+    burst.addColorStop(0.45, "rgba(255, 216, 224, 0.40)");
+    burst.addColorStop(1, "rgba(255, 216, 224, 0)");
+    ctx.fillStyle = burst;
+    ctx.fillRect(0, 40, W, 320);
+
     ctx.save();
-    ctx.fillStyle = "rgba(255, 252, 214, 0.10)";
-    for (var sb = 0; sb < 3; sb++) {
+    for (var sr = 0; sr < 9; sr++) {
+      var ang = Math.PI + 0.18 + sr * 0.34;
+      var rg = ctx.createLinearGradient(320, 320, 320 + Math.cos(ang) * 340, 320 + Math.sin(ang) * 340);
+      rg.addColorStop(0, "rgba(255, 248, 206, 0.24)");
+      rg.addColorStop(1, "rgba(255, 248, 206, 0)");
+      ctx.fillStyle = rg;
       ctx.beginPath();
-      ctx.moveTo(60 + sb * 190, 0);
-      ctx.lineTo(130 + sb * 190, 0);
-      ctx.lineTo(250 + sb * 190, H);
-      ctx.lineTo(160 + sb * 190, H);
+      ctx.moveTo(320, 320);
+      ctx.lineTo(320 + Math.cos(ang - 0.08) * 360, 320 + Math.sin(ang - 0.08) * 360);
+      ctx.lineTo(320 + Math.cos(ang + 0.08) * 360, 320 + Math.sin(ang + 0.08) * 360);
       ctx.closePath();
       ctx.fill();
     }
     ctx.restore();
-  }
 
-  function drawBalloonsBackground(ctx, level, r) {
-    drawSkyGradient(ctx, level.sky);
+    drawSkyWisps(ctx, 118, "#fff4e6", 0.30);
 
-    // Radiant sunrise glow along the valley horizon
-    var burst = ctx.createRadialGradient(320, 318, 12, 320, 318, 360);
-    burst.addColorStop(0, "rgba(255, 245, 196, 0.85)");
-    burst.addColorStop(0.5, "rgba(255, 212, 228, 0.35)");
-    burst.addColorStop(1, "rgba(255, 212, 228, 0)");
-    ctx.fillStyle = burst;
-    ctx.fillRect(0, 60, W, 300);
-
-    // Scenic pastel canyon mesas / valley amphitheater
-    ctx.fillStyle = "#b497d6";
+    // Far misty Cappadocia canyon mesas
+    ctx.fillStyle = "#c8a9e0";
     ctx.beginPath();
-    ctx.moveTo(0, 310);
-    ctx.lineTo(55, 250); ctx.lineTo(140, 250); ctx.lineTo(190, 298);
-    ctx.lineTo(435, 294); ctx.lineTo(485, 242); ctx.lineTo(585, 244); ctx.lineTo(W, 296);
+    ctx.moveTo(0, 300);
+    ctx.lineTo(42, 240); ctx.lineTo(148, 240); ctx.lineTo(192, 294);
+    ctx.lineTo(436, 292); ctx.lineTo(480, 232); ctx.lineTo(596, 234); ctx.lineTo(W, 286);
     ctx.lineTo(W, 360); ctx.lineTo(0, 360); ctx.closePath();
     ctx.fill();
 
-    // Tiny distant miniature hot-air balloons for depth & festival scale
+    // Closer rose-terracotta sunlit cliffs with golden rim
+    var cliff = ctx.createLinearGradient(0, 248, 0, 330);
+    cliff.addColorStop(0, "#d498ba");
+    cliff.addColorStop(1, "#9a74b8");
+    ctx.fillStyle = cliff;
+    ctx.beginPath();
+    ctx.moveTo(0, 314);
+    ctx.lineTo(68, 260); ctx.lineTo(136, 262); ctx.lineTo(176, 304);
+    ctx.lineTo(458, 302); ctx.lineTo(498, 256); ctx.lineTo(578, 258); ctx.lineTo(W, 304);
+    ctx.lineTo(W, 365); ctx.lineTo(0, 365); ctx.closePath();
+    ctx.fill();
+    // Golden sunrise rim on mesa tops
+    ctx.strokeStyle = "rgba(255, 242, 186, 0.72)"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(68, 260); ctx.lineTo(136, 262); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(498, 256); ctx.lineTo(578, 258); ctx.stroke();
+
+    // Fleet of 6 distant miniature hot-air balloons for breathtaking festival scale
     var miniBalloons = [
-      { x: 184, y: 242, c: "#ff8fab", s: 0.45 },
-      { x: 306, y: 232, c: "#ffd166", s: 0.40 },
-      { x: 422, y: 246, c: "#4cc9f0", s: 0.42 },
-      { x: 525, y: 215, c: "#c77dff", s: 0.36 }
+      { x: 184, y: 242, c: "#ff8fab", s: 0.44 },
+      { x: 256, y: 256, c: "#52d1b8", s: 0.34 },
+      { x: 312, y: 224, c: "#ffd166", s: 0.40 },
+      { x: 374, y: 254, c: "#ff7b54", s: 0.32 },
+      { x: 428, y: 242, c: "#4cc9f0", s: 0.42 },
+      { x: 525, y: 212, c: "#c77dff", s: 0.36 }
     ];
     miniBalloons.forEach(function (mb) {
       ctx.save();
-      ctx.globalAlpha = 0.72;
+      ctx.globalAlpha = 0.78;
       ctx.translate(mb.x, mb.y);
       ctx.scale(mb.s, mb.s);
       ctx.fillStyle = mb.c;
       ctx.beginPath(); ctx.ellipse(0, 0, 18, 22, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.45)";
+      ctx.fillStyle = "rgba(255,255,255,0.48)";
       ctx.beginPath(); ctx.ellipse(0, 0, 6, 22, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#6c4a32";
       ctx.fillRect(-5, 27, 10, 7);
       ctx.restore();
     });
 
-    // Mid green valley ridge
-    var mid = ctx.createLinearGradient(0, 290, 0, 370);
-    mid.addColorStop(0, "#66c470"); mid.addColorStop(1, "#3f944d");
+    // Lush rolling festival valley ridge
+    var mid = ctx.createLinearGradient(0, 286, 0, 368);
+    mid.addColorStop(0, "#75d478"); mid.addColorStop(1, "#3f964e");
     ctx.fillStyle = mid;
     ctx.beginPath();
-    ctx.moveTo(0, 332);
-    ctx.bezierCurveTo(160, 282, 320, 314, 480, 294);
-    ctx.quadraticCurveTo(570, 284, W, 324);
+    ctx.moveTo(0, 330);
+    ctx.bezierCurveTo(160, 280, 320, 312, 480, 290);
+    ctx.quadraticCurveTo(570, 280, W, 322);
     ctx.lineTo(W, 400); ctx.lineTo(0, 400); ctx.closePath();
     ctx.fill();
 
-    // Two visible striped festival tents perched on the upper valley overlooks
-    [[238, 290, "#ff5d73"], [404, 288, "#4cc9f0"]].forEach(function (t) {
+    // Striped carnival festival pavilions perched on the sunny overlooks
+    [[236, 288, "#ff5d73"], [406, 286, "#4cc9f0"]].forEach(function (t) {
       ctx.save();
       ctx.translate(t[0], t[1]);
+      ctx.fillStyle = "rgba(26, 74, 34, 0.25)";
+      ctx.beginPath(); ctx.ellipse(0, 15, 22, 4.5, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#ffffff";
-      ctx.strokeStyle = "rgba(29, 36, 64, 0.45)";
-      ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(-20, 14); ctx.lineTo(0, -12); ctx.lineTo(20, 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "rgba(29, 36, 64, 0.45)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(-21, 14); ctx.lineTo(0, -13); ctx.lineTo(21, 14); ctx.closePath();
+      ctx.fill(); ctx.stroke();
       ctx.fillStyle = t[2];
-      ctx.beginPath(); ctx.moveTo(-20, 14); ctx.lineTo(0, -12); ctx.lineTo(-4, 14); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(6, 14); ctx.lineTo(0, -12); ctx.lineTo(20, 14); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-21, 14); ctx.lineTo(0, -13); ctx.lineTo(-4, 14); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(6, 14); ctx.lineTo(0, -13); ctx.lineTo(21, 14); ctx.closePath(); ctx.fill();
       ctx.fillStyle = "#ffd93d";
-      ctx.beginPath(); ctx.moveTo(0, -12); ctx.lineTo(0, -20); ctx.lineTo(8, -16); ctx.lineTo(0, -13); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, -13); ctx.lineTo(0, -22); ctx.lineTo(9, -17.5); ctx.lineTo(0, -14); ctx.closePath(); ctx.fill();
       ctx.restore();
     });
 
-    // Festival meadow foreground
-    var gnd = ctx.createLinearGradient(0, 340, 0, H);
-    gnd.addColorStop(0, "#8ee085");
-    gnd.addColorStop(0.6, "#66c263");
-    gnd.addColorStop(1, "#459e4c");
+    // Festival meadow foreground with subtle sunlit lawn stripes
+    var gnd = ctx.createLinearGradient(0, 338, 0, H);
+    gnd.addColorStop(0, "#97e88c");
+    gnd.addColorStop(0.55, "#68c765");
+    gnd.addColorStop(1, "#419948");
     ctx.fillStyle = gnd;
     ctx.beginPath();
     ctx.moveTo(0, 354);
-    ctx.quadraticCurveTo(320, 324, W, 354);
+    ctx.quadraticCurveTo(320, 322, W, 354);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
     ctx.fill();
 
-    // Festive colorful bunting pennants strung clearly between the overlook tents
+    ctx.fillStyle = "rgba(230, 255, 165, 0.14)";
+    ctx.beginPath(); ctx.ellipse(170, 412, 160, 22, -0.05, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(475, 424, 155, 22, 0.06, 0, Math.PI * 2); ctx.fill();
+
+    // Festive colorful bunting pennants strung cleanly across the valley
     var flags = ["#ff5d73", "#ffd166", "#12b5a5", "#4cc9f0", "#c77dff"];
-    ctx.strokeStyle = "rgba(29, 36, 64, 0.45)";
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = "rgba(29, 36, 64, 0.48)"; ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(238, 276);
-    ctx.quadraticCurveTo(321, 304, 404, 274);
+    ctx.moveTo(236, 274);
+    ctx.quadraticCurveTo(321, 304, 406, 272);
     ctx.stroke();
     for (var fi = 0; fi < 11; fi++) {
       var u = (fi + 0.5) / 11;
-      var bx = 238 + (404 - 238) * u;
-      var by = (1 - u) * (1 - u) * 276 + 2 * (1 - u) * u * 304 + u * u * 274;
+      var bx = 236 + (406 - 236) * u;
+      var by = (1 - u) * (1 - u) * 274 + 2 * (1 - u) * u * 304 + u * u * 272;
       ctx.fillStyle = flags[fi % flags.length];
       ctx.beginPath();
-      ctx.moveTo(bx - 5, by); ctx.lineTo(bx + 5, by); ctx.lineTo(bx, by + 11); ctx.closePath();
+      ctx.moveTo(bx - 5.2, by); ctx.lineTo(bx + 5.2, by); ctx.lineTo(bx, by + 11.5); ctx.closePath();
       ctx.fill();
     }
   }
 
   function drawNightBackground(ctx, level, r) {
-    drawSkyGradient(ctx, level.sky);
+    // Deep velvety cosmic night gradient with twilight horizon glow
+    var sky = ctx.createLinearGradient(0, 0, 0, 350);
+    sky.addColorStop(0, "#090f2b");
+    sky.addColorStop(0.45, "#151f4f");
+    sky.addColorStop(0.82, "#2c2f6e");
+    sky.addColorStop(1, "#443d82");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
 
-    // Subtle luminous aurora ribbon across upper midnight sky
+    // Sweeping dual-curtain Aurora Borealis (emerald-cyan + glowing amethyst)
     ctx.save();
-    var aurora = ctx.createLinearGradient(40, 40, 560, 175);
-    aurora.addColorStop(0, "rgba(45, 226, 200, 0)");
-    aurora.addColorStop(0.32, "rgba(45, 226, 200, 0.22)");
-    aurora.addColorStop(0.65, "rgba(155, 114, 255, 0.24)");
-    aurora.addColorStop(1, "rgba(155, 114, 255, 0)");
-    ctx.fillStyle = aurora;
+    var aurora1 = ctx.createLinearGradient(20, 40, 580, 175);
+    aurora1.addColorStop(0, "rgba(32, 232, 200, 0)");
+    aurora1.addColorStop(0.28, "rgba(32, 232, 200, 0.28)");
+    aurora1.addColorStop(0.62, "rgba(155, 114, 255, 0.30)");
+    aurora1.addColorStop(1, "rgba(255, 114, 198, 0)");
+    ctx.fillStyle = aurora1;
     ctx.beginPath();
-    ctx.moveTo(0, 130);
-    ctx.bezierCurveTo(160, 40, 340, 175, W, 62);
-    ctx.lineTo(W, 138);
-    ctx.bezierCurveTo(350, 232, 165, 118, 0, 190);
+    ctx.moveTo(0, 126);
+    ctx.bezierCurveTo(155, 32, 345, 168, W, 56);
+    ctx.lineTo(W, 134);
+    ctx.bezierCurveTo(345, 224, 160, 110, 0, 188);
+    ctx.closePath();
+    ctx.fill();
+
+    var aurora2 = ctx.createLinearGradient(60, 15, 520, 145);
+    aurora2.addColorStop(0, "rgba(92, 242, 212, 0)");
+    aurora2.addColorStop(0.45, "rgba(92, 242, 212, 0.18)");
+    aurora2.addColorStop(1, "rgba(166, 130, 255, 0)");
+    ctx.fillStyle = aurora2;
+    ctx.beginPath();
+    ctx.moveTo(0, 74);
+    ctx.bezierCurveTo(190, 108, 390, 22, W, 95);
+    ctx.lineTo(W, 146);
+    ctx.bezierCurveTo(385, 78, 195, 162, 0, 128);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
 
-    // Faint Milky Way dust specks (tiny background points, distinct from large diff stars)
-    ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
-    for (var d = 0; d < 42; d++) {
-      circle(ctx, r.range(10, W - 10), r.range(10, 240), r.range(0.7, 1.4), null);
+    // Subtle Milky Way stardust arch (tiny specks, distinct from clickable stars)
+    for (var d = 0; d < 64; d++) {
+      var sx = r.range(10, W - 10), sy = r.range(10, 255);
+      ctx.fillStyle = d % 3 === 0 ? "rgba(186, 228, 255, 0.48)" : "rgba(255, 255, 255, 0.35)";
+      circle(ctx, sx, sy, r.range(0.6, 1.4), null);
       ctx.fill();
     }
 
-    // Moonlit distant mountain range
-    ctx.fillStyle = "#192045";
+    // Distant moonlit alpine mountain skyline
+    var farMt = ctx.createLinearGradient(0, 205, 0, 315);
+    farMt.addColorStop(0, "#1c2557"); farMt.addColorStop(1, "#12183b");
+    ctx.fillStyle = farMt;
     ctx.beginPath();
-    ctx.moveTo(0, 312);
-    ctx.quadraticCurveTo(130, 232, 265, 290);
-    ctx.quadraticCurveTo(420, 218, W, 286);
+    ctx.moveTo(0, 306);
+    ctx.bezierCurveTo(105, 226, 205, 248, 285, 286);
+    ctx.bezierCurveTo(390, 212, 510, 228, W, 282);
     ctx.lineTo(W, 360); ctx.lineTo(0, 360); ctx.closePath();
     ctx.fill();
 
-    // Distant hilltop clocktower silhouette with glowing clockface
+    // Fairytale illuminated hilltop castle / clocktower silhouette
     ctx.save();
-    ctx.fillStyle = "#141a38";
-    ctx.fillRect(300, 246, 20, 54);
-    ctx.beginPath(); ctx.moveTo(296, 246); ctx.lineTo(310, 220); ctx.lineTo(324, 246); ctx.closePath(); ctx.fill();
-    circle(ctx, 310, 260, 4.5, "#ffe484");
+    ctx.fillStyle = "#12183a";
+    // Central clocktower + twin side turrets
+    ctx.fillRect(298, 242, 22, 58);
+    ctx.beginPath(); ctx.moveTo(294, 242); ctx.lineTo(309, 214); ctx.lineTo(324, 242); ctx.closePath(); ctx.fill();
+    ctx.fillRect(276, 260, 22, 40);
+    ctx.beginPath(); ctx.moveTo(274, 260); ctx.lineTo(287, 244); ctx.lineTo(300, 260); ctx.closePath(); ctx.fill();
+    ctx.fillRect(320, 264, 20, 36);
+    ctx.beginPath(); ctx.moveTo(318, 264); ctx.lineTo(330, 248); ctx.lineTo(342, 264); ctx.closePath(); ctx.fill();
+    // Glowing golden clockface & tiny castle windows
+    var clkGlow = ctx.createRadialGradient(309, 256, 2, 309, 256, 16);
+    clkGlow.addColorStop(0, "rgba(255, 230, 128, 0.7)");
+    clkGlow.addColorStop(1, "rgba(255, 230, 128, 0)");
+    ctx.fillStyle = clkGlow; ctx.beginPath(); ctx.arc(309, 256, 16, 0, Math.PI * 2); ctx.fill();
+    circle(ctx, 309, 256, 5, "#ffe896");
+    ctx.fillStyle = "#ffd966";
+    ctx.fillRect(284, 270, 4, 6);
+    ctx.fillRect(328, 274, 4, 6);
     ctx.restore();
 
-    // Night rolling hills
-    ctx.fillStyle = "#1c244a";
+    // Serene moonlit twilight lake strip reflecting aurora & distant town lights
+    var lake = ctx.createLinearGradient(0, 294, 0, 344);
+    lake.addColorStop(0, "#1d295e");
+    lake.addColorStop(0.5, "#24356e");
+    lake.addColorStop(1, "#18214a");
+    ctx.fillStyle = lake;
+    ctx.fillRect(0, 294, W, 52);
+    // Faint aurora & clocktower reflections on water
+    ctx.fillStyle = "rgba(84, 224, 204, 0.14)";
+    ctx.fillRect(80, 304, 150, 4);
+    ctx.fillRect(420, 308, 130, 3.5);
+    ctx.fillStyle = "rgba(255, 226, 128, 0.34)";
+    ctx.fillRect(304, 300, 10, 2.5);
+    ctx.fillRect(302, 306, 14, 2.5);
+    ctx.fillRect(306, 312, 8, 2);
+
+    // Night rolling town hills
+    ctx.fillStyle = "#1b234a";
     ctx.beginPath();
     ctx.moveTo(0, 336);
-    ctx.bezierCurveTo(150, 285, 310, 304, 460, 334);
-    ctx.quadraticCurveTo(560, 298, W, 326);
+    ctx.bezierCurveTo(145, 296, 310, 314, 465, 332);
+    ctx.quadraticCurveTo(565, 302, W, 326);
     ctx.lineTo(W, 400); ctx.lineTo(0, 400); ctx.closePath();
     ctx.fill();
 
     // Deep indigo town square ground
     var gnd = ctx.createLinearGradient(0, 345, 0, H);
-    gnd.addColorStop(0, "#26315e");
-    gnd.addColorStop(0.55, "#1d264d");
-    gnd.addColorStop(1, "#131936");
+    gnd.addColorStop(0, "#273363");
+    gnd.addColorStop(0.55, "#1c254d");
+    gnd.addColorStop(1, "#111733");
     ctx.fillStyle = gnd;
     ctx.beginPath();
-    ctx.moveTo(0, 355);
+    ctx.moveTo(0, 354);
     ctx.quadraticCurveTo(320, 330, W, 355);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
     ctx.fill();
 
-    // Moonlit cobblestone lane
-    ctx.fillStyle = "rgba(116, 134, 196, 0.22)";
+    // Moonlit cobblestone avenue with soft flagstone sheen
+    var lane = ctx.createLinearGradient(0, 418, 0, H);
+    lane.addColorStop(0, "rgba(132, 154, 224, 0.26)");
+    lane.addColorStop(1, "rgba(74, 92, 158, 0.14)");
+    ctx.fillStyle = lane;
     ctx.beginPath();
     ctx.moveTo(0, 424);
     ctx.quadraticCurveTo(320, 406, W, 426);
     ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
     ctx.fill();
+    for (var nc = 0; nc < 20; nc++) {
+      var ncx = r.range(18, W - 18), ncy = r.range(428, H - 8);
+      ctx.strokeStyle = "rgba(176, 196, 255, 0.16)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(ncx, ncy, r.range(9, 16), r.range(3.2, 5.2), 0, 0, Math.PI * 2); ctx.stroke();
+    }
 
-    // Warm glowing firefly specks along the night town
-    for (var ff = 0; ff < 10; ff++) {
-      var fx = r.range(35, W - 35), fy = r.range(260, 445);
-      var fg = ctx.createRadialGradient(fx, fy, 0.5, fx, fy, 7);
-      fg.addColorStop(0, "rgba(255, 240, 140, 0.85)");
-      fg.addColorStop(1, "rgba(255, 240, 140, 0)");
+    // Warm glowing firefly bokeh orbs drifting across the night town
+    for (var ff = 0; ff < 14; ff++) {
+      var fx = r.range(30, W - 30), fy = r.range(245, 445);
+      var fg = ctx.createRadialGradient(fx, fy, 0.5, fx, fy, 9);
+      fg.addColorStop(0, "rgba(255, 244, 152, 0.92)");
+      fg.addColorStop(0.45, "rgba(255, 220, 108, 0.35)");
+      fg.addColorStop(1, "rgba(255, 220, 108, 0)");
       ctx.fillStyle = fg;
-      ctx.beginPath(); ctx.arc(fx, fy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(fx, fy, 9, 0, Math.PI * 2); ctx.fill();
     }
   }
 
